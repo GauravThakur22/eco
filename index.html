@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoForecast</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+
+<body>
+    <!-- Background Effects -->
+    <div id="bg-canvas"></div>
+    <div class="layer-blur"></div>
+
+    <!-- Container -->
+    <div class="container">
+
+        <!-- HEADER -->
+        <header>
+            <h1 class="logo">EcoForecast</h1>
+
+            <nav>
+                <a href="#home">HOME</a>
+                <a href="#features">FEATURES</a>
+                <a href="#ai-recommender">AI NLP</a>
+                <a href="#marketplace">MARKETPLACE</a>
+            </nav>
+
+            <button class="btn-signing" onclick="window.location.href='#dashboard'">ABOVE & BEYOND</button>
+        </header>
+
+        <!-- HERO -->
+        <main id="home">
+            <div class="content">
+                <span class="tag">New</span>
+
+                <h1>EcoForecast</h1>
+
+                <p class="description">
+                    Advanced environmental forecasting. <br>
+                    
+                </p>
+
+                <div class="buttons">
+                    <a href="#" class="btn-get-started">Learn more ></a>
+                    <a href="#dashboard" class="btn-signing-main">Calculate</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- FEATURES -->
+    <section id="features" class="features">
+        <h2>Our Features</h2>
+
+        <div class="card-grid">
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/1116/1116453.png" alt="Weather">
+                <h3>Weather Forecast</h3>
+                <p>Accurate short and long-term weather predictions.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/4149/4149648.png" alt="AQI">
+                <h3>Air Quality Index</h3>
+                <p>Real-time AQI monitoring and pollution alerts.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png" alt="Climate">
+                <h3>Climate Analytics</h3>
+                <p>Analyze climate trends using data-driven models.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/427/427735.png" alt="Alerts">
+                <h3>Disaster Alerts</h3>
+                <p>Early warnings for floods, storms, and heatwaves.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard" class="dashboard-section">
+        <h2>Carbon Calculator.</h2>
+        <p class="subhead">Estimate your impact. Take action.</p>
+
+        <div class="dashboard-container">
+            <!-- TABS -->
+            <div class="tabs-container" style="margin-bottom: 2rem;">
+                <button class="tab-btn active" data-tab="business" onclick="switchCalcTab('business')">Business</button>
+                <button class="tab-btn" data-tab="personal" onclick="switchCalcTab('personal')">Personal (New)</button>
+            </div>
+
+            <!-- INPUT FORM (BUSINESS) -->
+            <div class="card-3d-wrap" id="calc-business">
+                <div class="calculator-card" id="tilt-card-bus">
+                    <div class="card-content">
+                        <h3 class="floating-title">Business Impact</h3>
+                        <form id="prediction-form">
+                            <!-- Electricity Input -->
+                            <div class="form-group floating-element">
+                                <label for="electricity">Electricity Usage (kWh/month)</label>
+                                <div class="input-row">
+                                    <input type="range" id="electricity-slider" min="0" max="1000" value="150" step="10"
+                                        class="slider">
+                                    <input type="number" id="electricity" min="0" value="150" class="number-display">
+                                </div>
+                            </div>
+
+                            <!-- Company Size Toggle -->
+                            <div class="form-group floating-element">
+                                <label>Company Size</label>
+                                <div class="toggle-container">
+                                    <input type="hidden" id="company_size" value="0">
+                                    <div class="toggle-option active" data-value="0">SME</div>
+                                    <div class="toggle-option" data-value="1">Large</div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-predict floating-button">Predict Emissions</button>
+                            <div id="loading" class="hidden">Calculating...</div>
+                        </form>
+
+                        <!-- TEXT RESULTS -->
+                        <div id="results" class="results hidden floating-element">
+                            <div class="result-item">
+                                <span class="label">Monthly CO₂</span>
+                                <span class="value" id="monthly-co2">- kg</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Yearly CO₂</span>
+                                <span class="value" id="yearly-co2">- kg</span>
+                            </div>
+                            <div class="result-item highlight">
+                                <span class="label">Carbon Credits</span>
+                                <span class="value" id="carbon-credits">- tons</span>
+                            </div>
+                            <!-- RECOMMENDATIONS -->
+                            <div class="recommendations-container" style="margin-top: 1.5rem; text-align: left; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                                <h4 style="color: #2997ff; margin-bottom: 0.5rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Action Plan</h4>
+                                <ul id="recommendations-list" style="list-style: none; padding: 0; margin: 0; color: #86868b; font-size: 0.85rem; line-height: 1.4;">
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INPUT FORM (PERSONAL) -->
+            <div class="card-3d-wrap hidden" id="calc-personal">
+                <div class="calculator-card" id="tilt-card-pers">
+                    <div class="card-content">
+                        <h3 class="floating-title">Personal Footprint</h3>
+                        <form id="personal-form">
+                            <!-- Commute -->
+                            <div class="form-group floating-element">
+                                <label>Daily Commute (km)</label>
+                                <div class="input-row">
+                                    <input type="range" id="commute-slider" min="0" max="100" value="10" step="1"
+                                        class="slider"
+                                        oninput="document.getElementById('commute-disp').value = this.value">
+                                    <input type="number" id="commute-disp" value="10" class="number-display"
+                                        oninput="document.getElementById('commute-slider').value = this.value">
+                                </div>
+                            </div>
+
+                            <!-- Diet -->
+                            <div class="form-group floating-element">
+                                <label>Diet Type</label>
+                                <select id="diet-type" class="text-input" style="background: rgba(0,0,0,0.5);">
+                                    <option value="meat">Heavy Meat Eater</option>
+                                    <option value="average" selected>Average</option>
+                                    <option value="vegetarian">Vegetarian</option>
+                                    <option value="vegan">Vegan</option>
+                                </select>
+                            </div>
+
+                            <!-- Flights -->
+                            <div class="form-group floating-element">
+                                <label>Flights per Year</label>
+                                <div class="input-row">
+                                    <input type="range" id="flight-slider" min="0" max="20" value="2" step="1"
+                                        class="slider"
+                                        oninput="document.getElementById('flight-disp').value = this.value">
+                                    <input type="number" id="flight-disp" value="2" class="number-display"
+                                        oninput="document.getElementById('flight-slider').value = this.value">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-predict floating-button">Calculate Personal</button>
+                        </form>
+
+                        <!-- PERSONAL RESULTS -->
+                        <div id="results-personal" class="results hidden floating-element">
+                            <div class="result-item">
+                                <span class="label">Monthly CO₂</span>
+                                <span class="value" id="p-monthly-co2">- kg</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Yearly CO₂</span>
+                                <span class="value" id="p-yearly-co2">- kg</span>
+                            </div>
+                            <div class="result-item highlight">
+                                <span class="label">Offsets Needed</span>
+                                <span class="value" id="p-credits">- tons</span>
+                            </div>
+                            <!-- PERSONAL RECOMMENDATIONS -->
+                            <div class="recommendations-container" style="margin-top: 1.5rem; text-align: left; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                                <h4 style="color: #2997ff; margin-bottom: 0.5rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Personal Action Plan</h4>
+                                <ul id="p-recommendations-list" style="list-style: none; padding: 0; margin: 0; color: #86868b; font-size: 0.85rem; line-height: 1.4;">
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHARTS -->
+            <div class="charts-container hidden" id="charts-area">
+                <div class="chart-card">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <canvas id="yearlyChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI RECOMMENDER SECTION -->
+    <section id="ai-recommender" class="dashboard-section" style="margin-top: 5rem;">
+        <h2>AI Emission Factor Recommender.</h2>
+        <p class="subhead">Describe your activity in plain text, and we'll find the correct Emission Factor.</p>
+
+        <div class="dashboard-container" style="justify-content: center;">
+            <div class="card-3d-wrap" style="max-width: 600px;">
+                <div class="calculator-card">
+                    <div class="card-content">
+                        <h3 class="floating-title">Describe Activity</h3>
+                        <div class="form-group floating-element">
+                            <label>E.g., "We bought 50 new laptops for the team"</label>
+                            <div class="input-row">
+                                <textarea id="activity-input" placeholder="Type here..." class="text-input" style="background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 10px; border-radius: 8px; width: 100%; min-height: 80px; font-family: inherit; font-size: 1rem;"></textarea>
+                            </div>
+                            <button onclick="recommendEF()" id="ef-btn" class="btn-predict floating-button" style="margin-top: 15px;">Analyze Activity</button>
+                        </div>
+
+                        <!-- EF RESULT -->
+                        <div id="ef-results-container" class="results hidden floating-element" style="text-align: left; margin-top: 20px;">
+                            <h4 style="color: #2997ff; margin-bottom: 10px;">Top Matches:</h4>
+                            <div id="ef-results-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AQI MONITOR SECTION -->
+    <section id="aqi-monitor" class="content">
+        <h2 class="section-title">Global Air Quality Monitor</h2>
+        <p class="subhead">Check real-time air pollution levels in your city.</p>
+
+        <div class="dashboard-container" style="justify-content: center;">
+            <div class="card-3d-wrap" style="max-width: 500px;">
+                <div class="calculator-card">
+                    <div class="card-content">
+                        <h3 class="floating-title">Check City AQI</h3>
+                        <div class="form-group floating-element">
+                            <label>Enter City Name</label>
+                            <div class="input-row">
+                                <input type="text" id="aqi-city-input" placeholder="e.g. London, Tokyo"
+                                    class="text-input"
+                                    style="background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 10px; border-radius: 8px; width: 100%;">
+                                <button onclick="fetchCityAQI()" class="btn-predict"
+                                    style="width: auto; margin-left: 10px;">Search</button>
+                            </div>
+                        </div>
+
+                        <!-- AQI RESULT -->
+                        <div id="aqi-result" class="results hidden floating-element" style="text-align: center;">
+                            <div style="font-size: 1.2rem; color: #86868b; margin-bottom: 0.5rem;" id="aqi-city-name">
+                                London, UK</div>
+                            <div id="aqi-value-display" style="font-size: 5rem; font-weight: 800; line-height: 1;">42
+                            </div>
+                            <div id="aqi-status-text"
+                                style="font-size: 1.5rem; font-weight: 600; margin-top: 0.5rem; color: #4CD964;">Good
+                            </div>
+                            <div style="margin-top: 1rem; font-size: 0.9rem; color: #86868b;">US AQI Standard</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARKETPLACE SECTION -->
+    <section id="marketplace" class="marketplace-section">
+        <h2 class="section-title">Green Exchange.</h2>
+        <p class="subhead">Trade verified offsets. Secure & Transparent.</p>
+
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="switchMarketTab('browse')">Browse Sellers</button>
+            <button class="tab-btn" onclick="switchMarketTab('register')">Register Seller</button>
+        </div>
+
+        <div id="market-browse" class="tab-content active">
+            <div class="offsets-grid" id="offsets-container">
+                <!-- Populated by JS -->
+                <div style="text-align:center; color:#86868b; grid-column: 1/-1;">Loading offsets...</div>
+            </div>
+        </div>
+
+        <div id="market-register" class="tab-content">
+            <div class="card-3d-wrap" style="max-width: 600px; margin: 0 auto;">
+                <div class="calculator-card">
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label>Project Name</label>
+                            <input type="text" id="reg-name" class="text-input" required
+                                placeholder="e.g. Amazon Reforestation">
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="reg-location" class="text-input" required placeholder="e.g. Brazil">
+                        </div>
+                        <div class="input-row-split">
+                            <div class="form-group">
+                                <label>Credits (Tons)</label>
+                                <input type="number" id="reg-credits" class="text-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Price/Ton ($)</label>
+                                <input type="number" id="reg-price" class="text-input" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-predict" style="width:100%; margin-top:1rem;">List
+                            Project</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMISSION BREAKDOWN SECTION -->
+    <section id="industry-breakdown" class="industry-section">
+        <h2>Global CO₂ Emissions by Source.</h2>
+        <p class="subhead">See what fuels drive global emissions.</p>
+
+        <div class="dashboard-container">
+            <div class="industry-grid">
+                <!-- CHART COLUMN -->
+                <div class="card-3d-wrap">
+                    <div class="calculator-card" style="transform: none; min-height: 400px;">
+                        <div class="card-content">
+                            <h3 class="floating-title">Source Contribution</h3>
+                            <div class="chart-container" style="position: relative; height: 300px; width:100%">
+                                <canvas id="industryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DETAILS COLUMN -->
+                <div class="card-3d-wrap">
+                    <div class="calculator-card" style="transform: none; min-height: 400px;">
+                        <div class="card-content">
+                            <h3 class="floating-title">Source Details</h3>
+                            <div id="industry-details-list" class="industry-list">
+                                <p class="placeholder-text">Click on a chart segment to see details.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="emission-map" class="map-section">
+        <h2>Pollution Hotspots.</h2>
+        <p class="subhead">Live emission tracking.</p>
+
+        <div class="dashboard-container">
+            <div class="card-3d-wrap">
+                <div class="calculator-card" style="transform: none; padding: 0; overflow: hidden; height: 500px;">
+                    <div id="map" style="width: 100%; height: 100%;"></div>
+                </div>
+            </div>
+
+            <div class="map-controls">
+                <button class="btn-signing" onclick="resetMap()">Reset View</button>
+                <div class="legend">
+                    <span
+                        style="background:red; width:10px; height:10px; display:inline-block; border-radius:50%"></span>
+                    High
+                    <span
+                        style="background:orange; width:10px; height:10px; display:inline-block; border-radius:50%; margin-left:10px;"></span>
+                    Med
+                    <span
+                        style="background:green; width:10px; height:10px; display:inline-block; border-radius:50%; margin-left:10px;"></span>
+                    Low
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 EcoForecast | Academic Project</p>
+    </footer>
+
+    <!-- CHATBOT WIDGET -->
+    <div id="chatbot-widget">
+        <!-- Floating Button -->
+        <button id="chat-btn" onclick="toggleChat()">
+            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="Chat"
+                style="width:30px; filter: invert(1);">
+        </button>
+
+        <!-- Chat Window -->
+        <div id="chat-window" class="hidden">
+            <div class="chat-header">
+                <span>EcoBot AI</span>
+                <button onclick="toggleChat()"
+                    style="background:none; border:none; color:white; cursor:pointer;">×</button>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <div class="message bot-msg">Hello! I'm EcoBot. Ask me about reducing emissions, offsets, or pollution
+                    maps.</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Ask something..." onkeypress="handleChatEnter(event)">
+                <button onclick="sendChatMessage()">→</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Leaflet Heat (Optional, for now we stick to markers/circles for simplicity or add if needed) -->
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

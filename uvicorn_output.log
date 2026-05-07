@@ -1,0 +1,30 @@
+INFO:     Started server process [2237]
+INFO:     Waiting for application startup.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+✅ Model loaded.
+Loading Sentence Transformer model for EF Recommender...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10283.58it/s]
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+Vectorizing emission factors database...
+FAISS index created with 18 emission factors.
+✅ MongoDB connected.
+INFO:     127.0.0.1:49819 - "GET /industry_stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49820 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49821 - "GET /offsets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49837 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49837 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49838 - "GET /static/script.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49837 - "GET /offsets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49838 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49838 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49854 - "POST /recommend_ef HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49855 - "POST /aqi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49858 - "POST /aqi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49855 - "POST /aqi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49862 - "POST /aqi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49858 - "GET /industry_stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49862 - "GET /offsets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49868 - "POST /chat HTTP/1.1" 200 OK
+/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-2237-s6pvbce0'}
+  warnings.warn(

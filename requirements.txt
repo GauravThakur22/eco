@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+pydantic[email]
+joblib
+scikit-learn
+xgboost
+httpx
+pandas
+pymongo
+passlib[bcrypt]
+python-jose[cryptography]
+sentence-transformers
+faiss-cpu

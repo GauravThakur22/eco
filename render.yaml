@@ -1,0 +1,24 @@
+services:
+  # FastAPI Backend
+  - type: web
+    name: carbon-backend
+    env: python
+    buildCommand: "./.venv/bin/pip install -r requirements.txt"
+    startCommand: "./.venv/bin/uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.0
+      - key: MONGO_URI
+        sync: false
+
+  # Streamlit Frontend
+  - type: web
+    name: carbon-frontend
+    env: python
+    buildCommand: "./.venv/bin/pip install -r requirements.txt"
+    startCommand: "./.venv/bin/streamlit run dashboard/app.py --server.port $PORT --server.address 0.0.0.0"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.0
+      - key: API_BASE_URL
+        value: "https://carbon-backend.onrender.com"
